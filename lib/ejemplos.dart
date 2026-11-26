@@ -1,12 +1,14 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:probas_stf/ejemplos2.dart';
 
 
 
 void main(List<String> args) {
   runApp(MaterialApp(
-    home: PantallaContador(), //omitir el widget del medio
+    home: Fiestra1(), //omitir el widget del medio
   ));
 }
+
 
 class PantallaContador extends StatefulWidget {
   const new({super.key});
@@ -33,3 +35,6 @@ class _PantallaContadorState extends State<PantallaContador> {
     );
   }
 }
+
+
+
