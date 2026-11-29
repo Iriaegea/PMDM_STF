@@ -30,20 +30,20 @@ class PaginaPrincipal extends StatelessWidget {
           Row(children: [
             Padding(
               padding: EdgeInsetsGeometry.all(8), 
-              child: MiBoton(textoBoton: "sumar 1", n: 1)),
+              child: MiBoton(textoBoton: "sumar 1", n: 1, colorFondo: Colors.blue, colorTexto: Colors.yellow,)),
             Padding(
               padding: const EdgeInsets.all(8.0),
-              child: MiBoton(textoBoton: "sumar 2", n:2),
+              child: MiBoton(textoBoton: "sumar 2", n:2, colorFondo: Colors.purple, colorTexto: Colors.deepOrange,),
             )
           ],),
           Row(children: [
             Padding(
               padding: const EdgeInsets.all(8.0),
-              child: MiBoton(textoBoton: "sumar 3", n:3),
+              child: MiBoton(textoBoton: "sumar 3", n:3, colorFondo: Colors.red, colorTexto: Colors.pink,),
             ),
             Padding(
               padding: const EdgeInsets.all(8.0),
-              child: MiBoton(textoBoton: "sumar 4", n:4),
+              child: MiBoton(textoBoton: "sumar 4", n:4,colorFondo: Colors.green, colorTexto: Colors.black,),
             )
           ],)
           ],
@@ -57,10 +57,12 @@ class PaginaPrincipal extends StatelessWidget {
 class MiBoton extends StatefulWidget {
   final String textoBoton;
   final int n;
+  final Color colorTexto;
+  final Color colorFondo;
   
 
 
-  const new({super.key, required this.textoBoton, required this.n});
+  const new({super.key, required this.textoBoton, required this.n, required this.colorFondo, required this.colorTexto});
 
   @override
   State<MiBoton> createState() => _MiBotonState();
@@ -79,7 +81,7 @@ class _MiBotonState extends State<MiBoton> {
   Widget build(BuildContext context) {
     return Row(
         children: [
-          ElevatedButton(onPressed: () => sumar(widget.n), child: Text(widget.textoBoton)),
+          ElevatedButton(onPressed: () => sumar(widget.n), child: Text(widget.textoBoton), style: ElevatedButton.styleFrom(backgroundColor: widget.colorFondo, foregroundColor: widget.colorTexto),),
           Text("Contador: $_contador")
         ],
       );
